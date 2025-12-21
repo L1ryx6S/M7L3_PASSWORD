@@ -7,7 +7,16 @@ def test_password_characters():
     password = generate_password(100)  # Генерируем длинный пароль для более надежной проверки
     for char in password:
         assert char in valid_characters
+    
+def test_password_length():
+    desired_length = 100
+    password = generate_password(desired_length)
+    assert len(password) == desired_length
 
+def test_password_different_calls():
+    password1 = generate_password(100)
+    password2 = generate_password(100)
+    assert password1 != password2
 """
 Допиши еще один тест из предложенных. Или придумай свой.
 Если сможешь написать больше, то будет круто!
